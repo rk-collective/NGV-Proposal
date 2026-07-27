@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crafted Liberation — NGV Commission Proposal 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:     #1a1714;
+    --paper:   #f4f0e8;
+    --mist:    #e8e2d6;
+    --dust:    #c4bbb0;
+    --rust:    #8c3a2b;
+    --saffron: #c97e2f;
+    --sage:    #46584a;
+    --white:   #faf8f4;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 55% 45%;
+  }
+
+  .cover-left {
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 64px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-left::before {
+    content: 'آزادی دست ساز';
+    position: absolute;
+    top: 48px;
+    right: 48px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.18);
+    letter-spacing: 0.05em;
+    font-family: serif;
+  }
+
+  .cover-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--saffron);
+  }
+
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(64px, 8vw, 100px);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--white);
+    margin-top: 32px;
+  }
+
+  .cover-title em {
+    display: block;
+    font-style: italic;
+    color: var(--dust);
+  }
+
+  .cover-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.5);
+    margin-top: 32px;
+    max-width: 380px;
+    line-height: 1.55;
+  }
+
+  .cover-meta {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    line-height: 2;
+  }
+
+  .cover-right {
+    position: relative;
+    overflow: hidden;
+    background: #0e0d0b;
+  }
+
+  .textile-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(14, 1fr);
+    gap: 3px;
+    padding: 3px;
+  }
+
+  .t-cell { border-radius: 1px; transition: opacity 2s; }
+
+  .cover-right-label {
+    position: absolute;
+    bottom: 56px;
+    left: 40px;
+    right: 40px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.22);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 16px;
+  }
+
+  /* ── SHARED ── */
+  .wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 72px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .eyebrow::after {
+    content: '';
+    width: 56px;
+    height: 1px;
+    background: var(--dust);
+    opacity: 0.5;
+  }
+
+  h2.display {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  /* ── PAGE 2 — ORIGIN ── */
+  .origin {
+    background: var(--white);
+    padding: 96px 0;
+  }
+
+  .origin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 0;
+  }
+
+  .origin h2.display { font-size: clamp(36px, 4vw, 54px); margin-bottom: 28px; }
+  .origin h2.display em { font-style: italic; color: var(--rust); }
+
+  .body-text {
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: #3d3830;
+  }
+
+  .body-text + .body-text { margin-top: 16px; }
+
+  /* Timeline */
+  .timeline { margin-top: 4px; }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--mist);
+    align-items: start;
+  }
+
+  .tl-item:last-child { border-bottom: none; }
+
+  .tl-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--rust);
+    padding-top: 1px;
+  }
+
+  .tl-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .tl-text span {
+    font-size: 12px;
+    color: #7a7265;
+    line-height: 1.5;
+  }
+
+  /* ── PAGE 3 — 2026 STORY ── */
+  .story {
+    background: var(--ink);
+    padding: 96px 0;
+    color: var(--white);
+  }
+
+  .story .eyebrow { color: var(--saffron); }
+  .story .eyebrow::after { background: rgba(255,255,255,0.15); }
+
+  .story-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 68px);
+    font-weight: 300;
+    line-height: 1.1;
+    max-width: 780px;
+    margin-bottom: 40px;
+  }
+
+  .story-headline em {
+    font-style: italic;
+    color: var(--dust);
+  }
+
+  .story-body {
+    font-size: 15px;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.58);
+    max-width: 680px;
+    margin-bottom: 64px;
+  }
+
+  .story-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .s-card {
+    padding: 36px 32px 36px 0;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    padding-right: 32px;
+  }
+
+  .s-card:last-child { border-right: none; padding-right: 0; padding-left: 32px; }
+  .s-card:nth-child(2) { padding-left: 32px; }
+
+  .s-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.1);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .s-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .s-body {
+    font-size: 13px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.48);
+  }
+
+  /* ── PAGE 4 — THE OBJECT ── */
+  .object-page {
+    background: var(--paper);
+    padding: 96px 0;
+  }
+
+  .object-page h2.display { font-size: clamp(30px, 3.5vw, 50px); margin-bottom: 56px; }
+  .object-page h2.display em { font-style: italic; color: var(--rust); }
+
+  .object-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+    background: var(--mist);
+    padding: 64px;
+    border-radius: 2px;
+  }
+
+  .seat-caption {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8a8070;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .annotations { display: flex; flex-direction: column; gap: 28px; }
+
+  .ann {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .ann-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 5px;
+    justify-self: center;
+  }
+
+  .ann strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .ann p {
+    font-size: 12px;
+    color: #6a6255;
+    line-height: 1.65;
+  }
+
+  /* ── PAGE 5 — PROVENANCE ── */
+  .provenance {
+    background: var(--sage);
+    padding: 96px 0;
+    color: var(--white);
+  }
+
+  .provenance .eyebrow { color: rgba(255,255,255,0.45); }
+  .provenance .eyebrow::after { background: rgba(255,255,255,0.15); }
+
+  .prov-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .prov-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 3.5vw, 46px);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 28px;
+  }
+
+  .prov-heading em { font-style: italic; color: rgba(255,255,255,0.5); }
+
+  .prov-body {
+    font-size: 14px;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.62);
+    margin-bottom: 14px;
+  }
+
+  .chain { display: flex; flex-direction: column; }
+
+  .chain-step {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    align-items: center;
+  }
+
+  .chain-step:last-child { border-bottom: none; }
+
+  .chain-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .chain-label strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+
+  .chain-label span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.55;
+  }
+
+  /* ── PAGE 6 — AZADI ── */
+  .azadi {
+    background: var(--ink);
+    padding: 96px 0;
+    color: var(--white);
+  }
+
+  .azadi .eyebrow { color: var(--saffron); }
+  .azadi .eyebrow::after { background: rgba(255,255,255,0.15); }
+
+  .azadi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.2;
+    max-width: 900px;
+    color: var(--white);
+    border-left: 3px solid var(--rust);
+    padding-left: 40px;
+    margin: 0 0 64px;
+  }
+
+  .azadi-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+
+  .azadi-col-head {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .azadi-col-body {
+    font-size: 14px;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.52);
+  }
+
+  .azadi-col-body + .azadi-col-body { margin-top: 12px; }
+
+  /* ── AWARDS STRIP ── */
+  .awards {
+    background: var(--mist);
+    padding: 24px 72px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .award {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7a7265;
+  }
+
+  .award strong {
+    display: block;
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--ink);
+    margin-bottom: 1px;
+  }
+
+  /* ── CLOSE ── */
+  .close {
+    background: var(--paper);
+    padding: 56px 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid var(--mist);
+  }
+
+  .close-studio {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    color: var(--ink);
+  }
+
+  .close-sub {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--dust);
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+
+  .close-contact {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #7a7265;
+    text-align: right;
+  }
+
+  .close-contact a { color: var(--rust); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 — COVER -->
+<div class="cover">
+  <div class="cover-left">
+    <div>
+      <div class="cover-eyebrow">Commission &amp; Acquisition Proposal — National Gallery of Victoria</div>
+      <h1 class="cover-title">Crafted<br><em>Liberation</em></h1>
+      <p class="cover-sub">A permanent work for the NGV Collection — made from the voices, hands, and scarves of Iranian women</p>
+    </div>
+    <div class="cover-meta">
+      RK Collective — Nila Rezaei<br>
+      June 2026 · Sydney, Australia
+    </div>
+  </div>
+  <div class="cover-right">
+    <div class="textile-grid" id="textileGrid"></div>
+    <div class="cover-right-label">Materials sourced directly from Iran</div>
+  </div>
+</div>
+
+<!-- PAGE 2 — ORIGIN & TIMELINE -->
+<div class="origin">
+  <div class="wrap">
+    <div class="origin-grid">
+      <div>
+        <div class="eyebrow">Origin</div>
+        <h2 class="display">Began as an act of<br>resilience. Became a<br><em>global platform of<br>empowerment.</em></h2>
+        <p class="body-text" style="margin-top:28px;">Crafted Liberation is a collective action, transforming unwanted headscarves donated by Iranian women into stadium seats — as a statement for women's empowerment.</p>
+        <p class="body-text">The project emerged in response to the Women, Life, Freedom movement, following the death of Mahsa Amini in 2022. It began with a call to Iranian women worldwide to send their unwanted headscarves — each one a gesture of solidarity, resistance, and reclamation.</p>
+        <p class="body-text">What was once discarded as unwanted is now repurposed into something meaningful: seats made from 100% waste resources, combining donated textiles and reclaimed soft plastics through lamination and compression moulding.</p>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:20px;">Timeline</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">2022</div>
+            <div class="tl-text"><strong>Women, Life, Freedom</strong><span>Death of Mahsa Amini. Global protests ignite.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2023</div>
+            <div class="tl-text"><strong>Concept &amp; First Prototype</strong><span>Material call-out to Iranian diaspora globally. First seats produced.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2023</div>
+            <div class="tl-text"><strong>Dutch Design Week</strong><span>First international exhibition, Eindhoven.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2024</div>
+            <div class="tl-text"><strong>Creative Australia Grant</strong><span>Government recognition of cultural and material significance.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2024</div>
+            <div class="tl-text"><strong>Major R&amp;D — Functional Seats</strong><span>Structural engineering for public-grade seating.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2024</div>
+            <div class="tl-text"><strong>Good Design Australia Award</strong><span>Social Impact category.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2024</div>
+            <div class="tl-text"><strong>Australian Design Centre</strong><span>Major solo exhibition, Sydney.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2025</div>
+            <div class="tl-text"><strong>Berlin Design Week</strong><span>COMMONSENSE exhibition.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2025–26</div>
+            <div class="tl-text"><strong>IKEA Museum — Trailblazers: Design Her Way</strong><span>Year-long exhibition, Älmhult, Sweden.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2025</div>
+            <div class="tl-text"><strong>Seoul Design Award — Best of Best</strong><span>International recognition for sustainable design.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2026</div>
+            <div class="tl-text"><strong>Doha Design Prize — Finalist</strong><span>Melbourne Design Week. NGV Commission Proposal.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AWARDS STRIP -->
+<div class="awards">
+  <div class="award"><strong>Seoul Design Award</strong>Best of Best 2025</div>
+  <div class="award"><strong>Good Design Australia</strong>Social Impact 2024</div>
+  <div class="award"><strong>Doha Design Prize</strong>Finalist 2026</div>
+  <div class="award"><strong>IKEA Museum</strong>Trailblazers Exhibition</div>
+  <div class="award"><strong>Creative Australia</strong>Projects Grant</div>
+  <div class="award"><strong>Australian Design Centre</strong>Exhibition 2024</div>
+</div>
+
+<!-- PAGE 3 — THE 2026 STORY -->
+<div class="story">
+  <div class="wrap">
+    <div class="eyebrow">The 2026 Story</div>
+    <h2 class="story-headline">The movement that<br>changed Iran — and<br><em>is still changing the world</em></h2>
+    <p class="story-body">Women, Life, Freedom did not end. It moved. Iran today is profoundly different to the country it was before 2022 — that movement is by far one of the most impactful women-led civil protests in modern history. And now in Afghanistan, women are chanting the same words. The demand is growing. The day is coming when women will be able to take a seat in Azadi Stadium — in seats made from the very scarves they once rejected.</p>
+    <div class="story-cards">
+      <div class="s-card">
+        <div class="s-num">01</div>
+        <div class="s-title">The Seat That Outlasts the Law</div>
+        <div class="s-body">Made now, while the restriction stands. This work will be read differently in ten years. That future reading is not a footnote — it is part of the object. The NGV becomes a witness institution. The acquisition date is part of the work.</div>
+      </div>
+      <div class="s-card">
+        <div class="s-num">02</div>
+        <div class="s-title">Three Generations, One Lineage</div>
+        <div class="s-body">Materials sourced directly from Iran — grandmother, mother, daughter. Three generations, three relationships to the same law. A family portrait told through textile and compression. The chain of custody is the chain of memory.</div>
+      </div>
+      <div class="s-card">
+        <div class="s-num">03</div>
+        <div class="s-title">From Protest to Permanent</div>
+        <div class="s-body">Crafted Liberation has been exhibited across three continents. This commission marks a new moment: activist object enters national collection. The work holds that tension honestly. Not resolved. Not sanitised. Intact.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4 — THE OBJECT -->
+<div class="object-page">
+  <div class="wrap">
+    <div class="eyebrow">The Object</div>
+    <h2 class="display" style="font-size:clamp(28px,3.5vw,46px); margin-bottom:52px;">A fragment of the stadium<br>that never let them in —<br><em>now inside the gallery that will</em></h2>
+    <div class="object-grid">
+      <div>
+        <!-- Stadium row SVG -->
+        <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:400px;display:block;margin:0 auto;">
+          <!-- Floor rail -->
+          <rect x="16" y="200" width="368" height="5" rx="2" fill="#c4bbb0"/>
+          <!-- Seat backs - 3 connected -->
+          <rect x="24"  y="96"  width="88" height="100" rx="4" fill="#46584a" opacity="0.92"/>
+          <rect x="156" y="96"  width="88" height="100" rx="4" fill="#8c3a2b" opacity="0.95"/>
+          <rect x="288" y="96"  width="88" height="100" rx="4" fill="#46584a" opacity="0.92"/>
+          <!-- Seat pans -->
+          <rect x="24"  y="182" width="88" height="18" rx="2" fill="#3a4a3d"/>
+          <rect x="156" y="182" width="88" height="18" rx="2" fill="#7a3224"/>
+          <rect x="288" y="182" width="88" height="18" rx="2" fill="#3a4a3d"/>
+          <!-- Connecting rail -->
+          <rect x="24" y="184" width="352" height="6" rx="1" fill="#b0a898"/>
+          <!-- Legs -->
+          <rect x="44"  y="200" width="7" height="30" rx="1" fill="#a09080"/>
+          <rect x="96"  y="200" width="7" height="30" rx="1" fill="#a09080"/>
+          <rect x="176" y="200" width="7" height="30" rx="1" fill="#a09080"/>
+          <rect x="228" y="200" width="7" height="30" rx="1" fill="#a09080"/>
+          <rect x="308" y="200" width="7" height="30" rx="1" fill="#a09080"/>
+          <rect x="360" y="200" width="7" height="30" rx="1" fill="#a09080"/>
+          <!-- Textile surface on centre seat -->
+          <rect x="162" y="101" width="76" height="90" rx="3" fill="url(#tp)" opacity="0.55"/>
+          <!-- Subtle texture on outer seats -->
+          <line x1="32"  y1="118" x2="104" y2="118" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <line x1="32"  y1="134" x2="104" y2="134" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <line x1="32"  y1="150" x2="104" y2="150" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <line x1="296" y1="118" x2="368" y2="118" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <line x1="296" y1="134" x2="368" y2="134" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <line x1="296" y1="150" x2="368" y2="150" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <!-- Labels -->
+          <text x="68"  y="88" text-anchor="middle" font-family="Inter" font-size="8.5" fill="#8a8070" letter-spacing="0.12em">SEAT A</text>
+          <text x="200" y="88" text-anchor="middle" font-family="Inter" font-size="8.5" fill="#8c3a2b" letter-spacing="0.12em">SEAT B</text>
+          <text x="332" y="88" text-anchor="middle" font-family="Inter" font-size="8.5" fill="#8a8070" letter-spacing="0.12em">SEAT C</text>
+          <!-- Dash connectors -->
+          <line x1="116" y1="146" x2="152" y2="146" stroke="#c4bbb0" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="248" y1="146" x2="284" y2="146" stroke="#c4bbb0" stroke-width="1" stroke-dasharray="3,3"/>
+          <!-- Farsi text suggestion on middle seat back -->
+          <text x="200" y="148" text-anchor="middle" font-family="serif" font-size="8" fill="rgba(255,255,255,0.25)" letter-spacing="0.05em">زن زندگی آزادی</text>
+          <defs>
+            <pattern id="tp" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(25)">
+              <rect width="14" height="14" fill="#c97e2f" opacity="0.5"/>
+              <line x1="0" y1="7" x2="14" y2="7" stroke="#8c3a2b" stroke-width="1.2" opacity="0.4"/>
+              <line x1="7" y1="0" x2="7" y2="14" stroke="#8c3a2b" stroke-width="0.6" opacity="0.25"/>
+            </pattern>
+          </defs>
+        </svg>
+        <div class="seat-caption">Proposed form — three-seat connected stadium fragment</div>
+      </div>
+      <div class="annotations">
+        <div class="ann">
+          <div class="ann-dot" style="background:var(--rust);"></div>
+          <div>
+            <strong>Material — Iranian Scarves</strong>
+            <p>Textiles sourced directly from Iran, held by three generations of one family. Full chain of custody documented. These are not symbols — they are evidence.</p>
+          </div>
+        </div>
+        <div class="ann">
+          <div class="ann-dot" style="background:var(--saffron);"></div>
+          <div>
+            <strong>Manufacturing Process</strong>
+            <p>Lamination and compression moulding. Textile combined with reclaimed soft plastics into a durable, lightweight composite — 100% waste resources.</p>
+          </div>
+        </div>
+        <div class="ann">
+          <div class="ann-dot" style="background:var(--sage);"></div>
+          <div>
+            <strong>Form — Stadium Fragment</strong>
+            <p>Three connected seats, as they exist in situ. Not a chair. A fragment of the space from which women were excluded. The form carries the argument.</p>
+          </div>
+        </div>
+        <div class="ann">
+          <div class="ann-dot" style="background:var(--dust);"></div>
+          <div>
+            <strong>Scale &amp; Installation</strong>
+            <p>Approx. 1400mm wide × 900mm deep × 850mm high. Floor-standing, freestanding. Suitable for gallery floor installation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5 — PROVENANCE -->
+<div class="provenance">
+  <div class="wrap">
+    <div class="eyebrow">Material Provenance</div>
+    <div class="prov-grid">
+      <div>
+        <h2 class="prov-heading">Every thread has<br>a name, a city,<br><em>a generation</em></h2>
+        <p class="prov-body">The NGV's requirement — that materials come directly from Iran — is not a constraint. It is the work. These scarves did not come from a general call-out. They came through personal lineage: three generations of Iranian women, three different relationships to the same law.</p>
+        <p class="prov-body">The chain of custody is the chain of memory. When the NGV acquires this work, it acquires that lineage in full.</p>
+      </div>
+      <div class="chain">
+        <div class="chain-step">
+          <div class="chain-num">01</div>
+          <div class="chain-label">
+            <strong>Origin — Iran</strong>
+            <span>Scarves worn, carried, and lived in inside Iran. Functional objects from daily life under the mandate. Not symbolic — material.</span>
+          </div>
+        </div>
+        <div class="chain-step">
+          <div class="chain-num">02</div>
+          <div class="chain-label">
+            <strong>Transfer — Family Network</strong>
+            <span>Materials brought to Australia through personal family channels. Traceable, documented, human.</span>
+          </div>
+        </div>
+        <div class="chain-step">
+          <div class="chain-num">03</div>
+          <div class="chain-label">
+            <strong>Transformation — Sydney Studio</strong>
+            <span>Textiles processed with reclaimed plastics. Compression moulded into composite seats with Talon Technology.</span>
+          </div>
+        </div>
+        <div class="chain-step">
+          <div class="chain-num">04</div>
+          <div class="chain-label">
+            <strong>Acquisition — Melbourne, NGV</strong>
+            <span>Permanent collection. The object holds the full chain. The institution holds the object.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6 — AZADI / WHY NGV -->
+<div class="azadi">
+  <div class="wrap">
+    <div class="eyebrow">Why This Belongs in the NGV Collection</div>
+    <blockquote class="azadi-quote">
+      "There will be a day that we will be able to take a seat in Azadi Stadium — in seats made from the scarves we rejected."
+    </blockquote>
+    <div class="azadi-two">
+      <div>
+        <div class="azadi-col-head">For the Collection</div>
+        <p class="azadi-col-body">Crafted Liberation sits at the intersection of design, social history, and material innovation. It is not illustrative of a political moment — it is a direct material consequence of one. The scarves are not symbols. They are evidence of a movement that changed a country.</p>
+        <p class="azadi-col-body">The work extends the NGV's capacity to hold contemporary design that carries social and political weight — not as commentary, but as object. Conceived as functional art: visible cultural meaning in a form that serves a real purpose in public space.</p>
+      </div>
+      <div>
+        <div class="azadi-col-head">For the Future</div>
+        <p class="azadi-col-body">The Women, Life, Freedom movement has already changed Iran. It is now growing in Afghanistan. The acquisition date will become part of the work's meaning — a dated document of what existed, and when it ended.</p>
+        <p class="azadi-col-body">The NGV would hold one of the earliest examples of design activism using materials sourced directly from inside the country under discussion. When the day comes that women enter Azadi freely, this seat will have been waiting for them — in Melbourne.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSE -->
+<div class="close">
+  <div>
+    <div class="close-studio">RK Collective</div>
+    <div class="close-sub">Lead With Ethics · Design For Impact · Focus On Change</div>
+  </div>
+  <div class="close-contact">
+    Nila Rezaei<br>
+    <a href="mailto:nila@rk-collective.com">nila@rk-collective.com</a><br>
+    +61 405 949 917<br>
+    <a href="http://www.rk-collective.com/crafted-liberation">rk-collective.com/crafted-liberation</a><br>
+    Gadigal Country · Sydney
+  </div>
+</div>
+
+<script>
+  const grid = document.getElementById('textileGrid');
+  const palette = [
+    '#8c3a2b','#c97e2f','#46584a','#1a1714','#c4bbb0',
+    '#6b2d1f','#a86626','#3a4a3d','#2a2320','#e6e0d4',
+    '#7a3224','#b5722a','#424e45','#1e1c18','#d4cec4',
+    '#5c2318','#9a5d20','#3a4840','#1e1b18','#ddd8ce',
+    '#3d1a10','#e8962c','#2e3c32','#100e0c','#f0ece4'
+  ];
+  for (let i = 0; i < 98; i++) {
+    const cell = document.createElement('div');
+    cell.className = 't-cell';
+    cell.style.background = palette[Math.floor(Math.random() * palette.length)];
+    cell.style.opacity = (0.25 + Math.random() * 0.75).toFixed(2);
+    grid.appendChild(cell);
+  }
+</script>
+</body>
+</html>
